@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Macro factors vs CAPM by sector</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/plotly.js/2.35.2/plotly.min.js"></script>
+<style>
+:root{--ink:#1F2430;--muted:#5B6475;--grid:#E3E7EE;--teal:#00798C;--orange:#D9822B;--red:#B3412E;--bg:#F7F8FA}
+*{box-sizing:border-box}body{margin:0;font-family:Calibri,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:22px 32px 8px}h1{margin:0;font-size:26px}header p{margin:6px 0 0;color:var(--muted);max-width:1100px;line-height:1.4}
+.wrap{display:grid;grid-template-columns:330px 1fr;gap:18px;padding:12px 32px 32px}
+.card{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:16px}
+label{display:block;font-size:14px;margin:6px 0}select{width:100%;padding:6px;font-size:15px}
+.chk label{display:flex;gap:8px;align-items:center}.row{display:flex;gap:8px;margin:8px 0}.row button{flex:1;padding:6px;border:1px solid var(--grid);background:#fff;border-radius:6px;cursor:pointer}
+.row button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}.kpi{background:#fff;border:1px solid var(--grid);border-radius:10px;padding:12px}
+.kpi b{display:block;font-size:24px}.kpi span{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:6px 8px;border-bottom:1px solid var(--grid);text-align:right}th:first-child,td:first-child{text-align:left}
+td.sig{color:var(--teal);font-weight:bold}td.ns{color:var(--muted)}
+.sl{display:grid;grid-template-columns:1fr 56px;align-items:center;font-size:13px;gap:4px}.sl input{width:100%;accent-color:#00798C}
+h3{margin:4px 0 8px;font-size:16px}.note{color:var(--muted);font-size:12.5px;line-height:1.4}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
+</style>
+</head>
+<body>
+<header><h1>Do macro variables explain sector returns beyond beta?</h1>
+<p>Equal-weight sector portfolios built from the US-listed companies of my 85-stock universe, monthly excess returns in USD, Oct 2016 to Sep 2026 (120 months). Choose a sector and the regressors; the app refits CAPM and the multifactor model in the browser, with classic or White (heteroskedasticity-robust) standard errors.</p></header>
+<div class="wrap">
+<div>
+<div class="card"><h3>Model</h3>
+<label>Sector <select id="sec"></select></label>
+<div class="chk" id="chk"></div>
+<div class="row"><button id="b_c">Classic errors</button><button id="b_w" class="on">White errors</button></div>
+<p class="note">The market factor is always in. Rate and inflation factors are monthly changes in percentage points; Brent and market are monthly returns.</p></div>
+<div class="card" style="margin-top:14px"><h3>Macro scenario (one month)</h3><div id="sliders"></div>
+<p class="note">Predicted excess return of each sector = sum of its multifactor betas times the shocks (current model, intercept excluded).</p></div>
+</div>
+<div>
+<div class="kpis">
+<div class="kpi"><span>R² CAPM → model</span><b id="k_r2">-</b></div>
+<div class="kpi"><span>Adjusted R² CAPM → model</span><b id="k_adj">-</b></div>
+<div class="kpi"><span>Macro block adds anything? p-value</span><b id="k_f">-</b></div>
+<div class="kpi"><span>Cost of equity, CAPM (rf + β·5%)</span><b id="k_ke">-</b></div>
+</div>
+<div class="card"><h3 id="ttl">Coefficients</h3><table id="tbl"></table><p class="note" id="foot"></p></div>
+<div class="grid2"><div class="card"><div id="fit" style="height:330px"></div></div><div class="card"><div id="scen" style="height:330px"></div></div></div>
+</div></div>
+<script>
+/*OLS*/
+/*DATA*/
+const C = {ink:"#1F2430", muted:"#5B6475", grid:"#E3E7EE", teal:"#00798C", orange:"#D9822B", red:"#B3412E", light:"#7FB8C2"};
+const S = {sec: DATA.sectors[2], on: new Set(DATA.factors), robust: true, shock: {...DATA.scenario}};
+const macro = DATA.factors.slice(1), pct = v => (100 * v).toFixed(2) + "%";
+const sel = document.getElementById("sec");
+DATA.sectors.forEach(s => sel.add(new Option(s, s))); sel.value = S.sec; sel.onchange = () => { S.sec = sel.value; draw(); };
+const chk = document.getElementById("chk");
+macro.forEach(f => { const l = document.createElement("label"); l.innerHTML = `<input type="checkbox" checked data-f="${f}"> ${DATA.labels[f]}`; chk.appendChild(l); });
+chk.onchange = e => { const f = e.target.dataset.f; e.target.checked ? S.on.add(f) : S.on.delete(f); draw(); };
+const bc = document.getElementById("b_c"), bw = document.getElementById("b_w");
+bc.onclick = () => { S.robust = false; bc.classList.add("on"); bw.classList.remove("on"); draw(); };
+bw.onclick = () => { S.robust = true; bw.classList.add("on"); bc.classList.remove("on"); draw(); };
+const rng = {MKT: [-0.15, 0.15, 0.01], dFED: [-1, 1, 0.25], dBANREP: [-1.5, 1.5, 0.25], dINF_US: [-1, 1, 0.1], dINF_CO: [-1, 1, 0.1], OIL: [-0.4, 0.4, 0.05]};
+const sl = document.getElementById("sliders");
+DATA.factors.forEach(f => { const [a, b, st] = rng[f]; const d = document.createElement("div"); d.className = "sl";
+  d.innerHTML = `<label>${DATA.labels[f]}<input type="range" min="${a}" max="${b}" step="${st}" value="${S.shock[f]}" data-f="${f}"></label><span id="v_${f}"></span>`; sl.appendChild(d); });
+sl.oninput = e => { S.shock[e.target.dataset.f] = +e.target.value; draw(); };
+function cols() { return DATA.factors.filter(f => S.on.has(f)); }
+function draw() {
+  const fs = cols(), y = DATA.Y[S.sec], X = fs.map(f => DATA.X[f]);
+  const capm = OLS.ols(y, [DATA.X.MKT]), fit = OLS.ols(y, X), vif = fs.length > 1 ? OLS.vif(X) : [1];
+  const extra = fs.length > 1 ? fs.slice(1).map((_, i) => i + 2) : [];
+  const fp = !extra.length ? null : S.robust ? OLS.waldRobust(fit, extra).p : OLS.partialF(y, [DATA.X.MKT], X).p;
+  document.getElementById("k_r2").textContent = `${capm.r2.toFixed(3)} → ${fit.r2.toFixed(3)}`;
+  document.getElementById("k_adj").textContent = `${capm.adj_r2.toFixed(3)} → ${fit.adj_r2.toFixed(3)}`;
+  document.getElementById("k_f").textContent = fp === null ? "-" : fp.toFixed(3) + (fp < 0.05 ? " (yes)" : " (no)");
+  document.getElementById("k_ke").textContent = pct(DATA.rf_now + capm.b[1] * DATA.erp);
+  document.getElementById("ttl").textContent = `${S.sec}: multifactor regression (${S.robust ? "White" : "classic"} standard errors)`;
+  const se = S.robust ? fit.se_w : fit.se, t = S.robust ? fit.t_w : fit.t, p = S.robust ? fit.p_w : fit.p;
+  let h = "<tr><th>Regressor</th><th>Coefficient</th><th>Std. error</th><th>t</th><th>p-value</th><th>VIF</th></tr>";
+  ["Intercept (monthly alpha)", ...fs.map(f => DATA.labels[f])].forEach((n, i) => {
+    h += `<tr><td>${n}</td><td>${fit.b[i].toFixed(4)}</td><td>${se[i].toFixed(4)}</td><td>${t[i].toFixed(2)}</td><td class="${p[i] < 0.05 ? "sig" : "ns"}">${p[i].toFixed(3)}</td><td>${i ? vif[i - 1].toFixed(2) : ""}</td></tr>`; });
+  document.getElementById("tbl").innerHTML = h;
+  document.getElementById("foot").textContent = `n = ${fit.n} months, F = ${fit.F.toFixed(2)} (p = ${fit.F_p.toExponential(1)}). p-values below 0.05 in teal. CAPM beta ${capm.b[1].toFixed(2)}; market beta in this model ${fit.b[1].toFixed(2)}.`;
+  const fitted = y.map((_, i) => fit.b[0] + fs.reduce((s, f, j) => s + fit.b[j + 1] * DATA.X[f][i], 0));
+  const lay = (title, extraL) => Object.assign({title: {text: title, font: {size: 15}}, font: {family: "Calibri, Arial", color: C.ink}, margin: {l: 55, r: 15, t: 40, b: 45}, paper_bgcolor: "#fff", plot_bgcolor: "#fff",
+    xaxis: {gridcolor: C.grid}, yaxis: {gridcolor: C.grid, tickformat: ".0%"}, showlegend: false}, extraL || {});
+  Plotly.react("fit", [{x: fitted, y, mode: "markers", marker: {color: C.teal, size: 7, opacity: 0.75}, hovertemplate: "fitted %{x:.1%}<br>actual %{y:.1%}<extra></extra>"},
+    {x: [Math.min(...fitted), Math.max(...fitted)], y: [Math.min(...fitted), Math.max(...fitted)], mode: "lines", line: {color: C.orange, width: 2}}],
+    lay(`Actual vs fitted, R² ${fit.r2.toFixed(2)}`, {xaxis: {gridcolor: C.grid, tickformat: ".0%", title: "Fitted"}}), {displayModeBar: false, responsive: true});
+  DATA.factors.forEach(f => document.getElementById("v_" + f).textContent = (f === "MKT" || f === "OIL") ? pct(S.shock[f]).replace(".00", "") : (S.shock[f] > 0 ? "+" : "") + S.shock[f] + " pp");
+  const sc = DATA.sectors.map(s => { const b = OLS.ols(DATA.Y[s], fs.map(f => DATA.X[f])).b; return fs.reduce((a, f, j) => a + b[j + 1] * S.shock[f], 0); });
+  Plotly.react("scen", [{x: sc, y: DATA.sectors, type: "bar", orientation: "h", marker: {color: sc.map((v, i) => DATA.sectors[i] === S.sec ? C.teal : (v < 0 ? C.red : C.light))},
+    text: sc.map(pct), textposition: "outside", hovertemplate: "%{y}: %{x:.2%}<extra></extra>"}],
+    lay("Predicted excess return under the scenario", {xaxis: {gridcolor: C.grid, tickformat: ".1%", zerolinecolor: C.muted, range: [Math.min(0, ...sc) * 1.45 - 0.002, Math.max(0, ...sc) * 1.45 + 0.002]}, yaxis: {autorange: "reversed"}, margin: {l: 120, r: 50, t: 40, b: 40}}), {displayModeBar: false, responsive: true});
+  window.__state = {r2: fit.r2, b: fit.b, p, scen: sc, fp};
+}
+draw();
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+===== Technology =====
+             Technology: multifactor, White (HC0) standard errors             
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.751
+Model:                            OLS   Adj. R-squared:                  0.738
+Method:                 Least Squares   F-statistic:                     70.62
+Date:                Sat, 19 Dec 2026   Prob (F-statistic):           6.21e-36
+Time:                        11:08:05   Log-Likelihood:                 245.70
+No. Observations:                 120   AIC:                            -477.4
+Df Residuals:                     113   BIC:                            -457.9
+Df Model:                           6                                         
+Covariance Type:                  HC0                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0087      0.003      3.014      0.003       0.003       0.014
+MKT            1.2571      0.070     17.942      0.000       1.120       1.394
+dFED          -0.0085      0.016     -0.531      0.596      -0.040       0.023
+dBANREP       -0.0110      0.009     -1.233      0.217      -0.029       0.007
+dINF_US       -0.0048      0.010     -0.488      0.626      -0.024       0.014
+dINF_CO        0.0046      0.008      0.561      0.575      -0.011       0.021
+OIL           -0.0529      0.030     -1.763      0.078      -0.112       0.006
+==============================================================================
+Omnibus:                        7.036   Durbin-Watson:                   2.243
+Prob(Omnibus):                  0.030   Jarque-Bera (JB):                6.632
+Skew:                           0.552   Prob(JB):                       0.0363
+Kurtosis:                       3.328   Cond. No.                         24.1
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC0)
+
+===== Financials =====
+             Financials: multifactor, White (HC0) standard errors             
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.622
+Model:                            OLS   Adj. R-squared:                  0.602
+Method:                 Least Squares   F-statistic:                     23.70
+Date:                Sat, 19 Dec 2026   Prob (F-statistic):           5.46e-18
+Time:                        11:08:05   Log-Likelihood:                 225.53
+No. Observations:                 120   AIC:                            -437.1
+Df Residuals:                     113   BIC:                            -417.6
+Df Model:                           6                                         
+Covariance Type:                  HC0                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0011      0.004      0.299      0.765      -0.006       0.008
+MKT            0.9503      0.088     10.835      0.000       0.778       1.122
+dFED           0.0128      0.021      0.601      0.548      -0.029       0.055
+dBANREP        0.0054      0.010      0.539      0.590      -0.014       0.025
+dINF_US       -0.0037      0.011     -0.321      0.748      -0.026       0.019
+dINF_CO       -0.0051      0.012     -0.439      0.661      -0.028       0.018
+OIL            0.1056      0.045      2.363      0.018       0.018       0.193
+==============================================================================
+Omnibus:                        4.407   Durbin-Watson:                   1.630
+Prob(Omnibus):                  0.110   Jarque-Bera (JB):                4.379
+Skew:                           0.261   Prob(JB):                        0.112
+Kurtosis:                       3.776   Cond. No.                         24.1
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC0)
+
+===== Energy =====
+               Energy: multifactor, White (HC0) standard errors               
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.653
+Model:                            OLS   Adj. R-squared:                  0.635
+Method:                 Least Squares   F-statistic:                     26.82
+Date:                Sat, 19 Dec 2026   Prob (F-statistic):           1.12e-19
+Time:                        11:08:05   Log-Likelihood:                 205.16
+No. Observations:                 120   AIC:                            -396.3
+Df Residuals:                     113   BIC:                            -376.8
+Df Model:                           6                                         
+Covariance Type:                  HC0                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0011      0.004      0.281      0.778      -0.007       0.009
+MKT            0.5001      0.105      4.779      0.000       0.295       0.705
+dFED          -0.0169      0.019     -0.902      0.367      -0.054       0.020
+dBANREP        0.0379      0.013      2.960      0.003       0.013       0.063
+dINF_US       -0.0199      0.011     -1.751      0.080      -0.042       0.002
+dINF_CO        0.0084      0.012      0.696      0.486      -0.015       0.032
+OIL            0.4289      0.061      7.024      0.000       0.309       0.549
+==============================================================================
+Omnibus:                        3.381   Durbin-Watson:                   2.173
+Prob(Omnibus):                  0.184   Jarque-Bera (JB):                3.470
+Skew:                          -0.132   Prob(JB):                        0.176
+Kurtosis:                       3.790   Cond. No.                         24.1
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC0)
+
+===== Healthcare =====
+             Healthcare: multifactor, White (HC0) standard errors             
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.332
+Model:                            OLS   Adj. R-squared:                  0.296
+Method:                 Least Squares   F-statistic:                     10.47
+Date:                Sat, 19 Dec 2026   Prob (F-statistic):           3.24e-09
+Time:                        11:08:05   Log-Likelihood:                 221.99
+No. Observations:                 120   AIC:                            -430.0
+Df Residuals:                     113   BIC:                            -410.5
+Df Model:                           6                                         
+Covariance Type:                  HC0                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0029      0.004      0.788      0.431      -0.004       0.010
+MKT            0.5698      0.079      7.226      0.000       0.415       0.724
+dFED           0.0217      0.020      1.086      0.278      -0.017       0.061
+dBANREP       -0.0334      0.010     -3.191      0.001      -0.054      -0.013
+dINF_US       -0.0162      0.009     -1.873      0.061      -0.033       0.001
+dINF_CO        0.0408      0.010      4.096      0.000       0.021       0.060
+OIL           -0.0284      0.028     -1.006      0.314      -0.084       0.027
+==============================================================================
+Omnibus:                        0.909   Durbin-Watson:                   2.039
+Prob(Omnibus):                  0.635   Jarque-Bera (JB):                1.024
+Skew:                          -0.175   Prob(JB):                        0.599
+Kurtosis:                       2.713   Cond. No.                         24.1
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC0)
+
+===== Communication =====
+           Communication: multifactor, White (HC0) standard errors            
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.670
+Model:                            OLS   Adj. R-squared:                  0.652
+Method:                 Least Squares   F-statistic:                     40.61
+Date:                Sat, 19 Dec 2026   Prob (F-statistic):           4.99e-26
+Time:                        11:08:05   Log-Likelihood:                 230.97
+No. Observations:                 120   AIC:                            -447.9
+Df Residuals:                     113   BIC:                            -428.4
+Df Model:                           6                                         
+Covariance Type:                  HC0                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0019      0.003      0.577      0.564      -0.004       0.008
+MKT            1.0604      0.079     13.401      0.000       0.905       1.216
+dFED           0.0136      0.010      1.298      0.194      -0.007       0.034
+dBANREP        0.0044      0.012      0.382      0.702      -0.018       0.027
+dINF_US       -0.0013      0.008     -0.164      0.870      -0.017       0.014
+dINF_CO       -0.0319      0.011     -2.933      0.003      -0.053      -0.011
+OIL           -0.0049      0.026     -0.188      0.851      -0.056       0.047
+==============================================================================
+Omnibus:                        5.307   Durbin-Watson:                   1.962
+Prob(Omnibus):                  0.070   Jarque-Bera (JB):                6.808
+Skew:                           0.184   Prob(JB):                       0.0332
+Kurtosis:                       4.107   Cond. No.                         24.1
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC0)
+
+===== Consumer cyclical =====
+         Consumer cyclical: multifactor, White (HC0) standard errors          
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.511
+Model:                            OLS   Adj. R-squared:                  0.485
+Method:                 Least Squares   F-statistic:                     31.13
+Date:                Sat, 19 Dec 2026   Prob (F-statistic):           7.62e-22
+Time:                        11:08:05   Log-Likelihood:                 184.48
+No. Observations:                 120   AIC:                            -355.0
+Df Residuals:                     113   BIC:                            -335.4
+Df Model:                           6                                         
+Covariance Type:                  HC0                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0073      0.004      1.682      0.093      -0.001       0.016
+MKT            1.1645      0.112     10.436      0.000       0.946       1.383
+dFED          -0.0098      0.018     -0.554      0.580      -0.044       0.025
+dBANREP       -0.0170      0.019     -0.908      0.364      -0.054       0.020
+dINF_US       -0.0114      0.012     -0.934      0.350      -0.035       0.012
+dINF_CO       -0.0105      0.015     -0.675      0.500      -0.041       0.020
+OIL           -0.0122      0.038     -0.318      0.750      -0.088       0.063
+==============================================================================
+Omnibus:                       11.842   Durbin-Watson:                   1.889
+Prob(Omnibus):                  0.003   Jarque-Bera (JB):               17.513
+Skew:                           0.486   Prob(JB):                     0.000157
+Kurtosis:                       4.599   Cond. No.                         24.1
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC0)
+
+===== Materials =====
+             Materials: multifactor, White (HC0) standard errors              
+==============================================================================
+Dep. Variable:                      y   R-squared:                       0.191
+Model:                            OLS   Adj. R-squared:                  0.148
+Method:                 Least Squares   F-statistic:                     5.658
+Date:                Sat, 19 Dec 2026   Prob (F-statistic):           3.61e-05
+Time:                        11:08:05   Log-Likelihood:                 133.39
+No. Observations:                 120   AIC:                            -252.8
+Df Residuals:                     113   BIC:                            -233.3
+Df Model:                           6                                         
+Covariance Type:                  HC0                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+const          0.0059      0.007      0.815      0.415      -0.008       0.020
+MKT            0.7472      0.193      3.875      0.000       0.369       1.125
+dFED           0.0106      0.047      0.222      0.824      -0.083       0.104
+dBANREP        0.0045      0.026      0.174      0.862      -0.046       0.056
+dINF_US        0.0097      0.019      0.502      0.616      -0.028       0.048
+dINF_CO        0.0078      0.028      0.276      0.782      -0.047       0.063
+OIL            0.0995      0.085      1.176      0.240      -0.066       0.265
+==============================================================================
+Omnibus:                        3.741   Durbin-Watson:                   1.884
+Prob(Omnibus):                  0.154   Jarque-Bera (JB):                3.370
+Skew:                           0.407   Prob(JB):                        0.185
+Kurtosis:                       3.100   Cond. No.                         24.1
+==============================================================================
+
+Notes:
+[1] Standard Errors are heteroscedasticity robust (HC0)
